@@ -1,0 +1,8 @@
+Package: com.skedtz.legacynuviotv
+Name: LegacyNuvioTV
+Version: 0.8
+Architecture: iphoneos-arm
+Description: Cliente de streaming para iOS 8-12 basado en NuvioTV con soporte de addons de Stremio.
+Maintainer: skedtz
+Author: skedtz
+Section: Utilities
