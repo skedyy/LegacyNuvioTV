@@ -1,4 +1,4 @@
 .theos/
 packages/
-libs-ios8/
-libs-ios12/
+libs-ios8/*
+libs-ios12/*
