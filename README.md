@@ -16,11 +16,16 @@ Unicamente probado en: (son los unicos dispositivos que tengo)
 
 
 ## Funciones planeadas para la build stable
-[ ] Multiples Idiomas
-[ ] Mejor implementacion VLC
-[ ] Plugins Javascript de Nuvio
-[ ] Mas streams HTTP funcionales
-[ ] Descargas 
+[x] Multiples Idiomas
+
+[x] Mejor implementacion VLC
+
+[x] Plugins Javascript de Nuvio
+
+[x] Mas streams HTTP funcionales
+
+[x] Descargas 
+
  
 ## Dependencias
 
@@ -29,11 +34,17 @@ Unicamente probado en: (son los unicos dispositivos que tengo)
    - `libs-ios12/MobileVLCKit.framework/*` (build del iPhone cocoaPods 3.7.5)
 
    Sin estas carpetas el build se detiene con un mensaje de error.
+   
   [Descarga iPhone iOS min 12.4](https://download.videolan.org/pub/cocoapods/prod/MobileVLCKit-3.7.5-a213fd11-6de05adc.tar.xz)
+
   [Descarga iPad mini 1 iOS min 8.4](https://download.videolan.org/pub/cocoapods/prod/MobileVLCKit-3.5.1-34408b84-e9eceaed.tar.xz)
    
 
 ## Compilar
+
+Este proyecto esta pensado y fue hecho con las herramientas de theos, necesitaras instalarlas para los siguientes comandos: 
+
+[Descarga Theos](https://theos.dev/docs/installation)
 
 ```sh
 # iPhone (arm64, iOS 12)
