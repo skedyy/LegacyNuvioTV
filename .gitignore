@@ -1,4 +1,4 @@
 .theos/
 packages/
-libs-ios8/MobileVLCKit.framework/
-libs-ios12/MobileVLCKit.framework/
+libs-ios8/
+libs-ios12/
