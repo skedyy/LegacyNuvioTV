@@ -1,0 +1,63 @@
+"tab.home" = "Home";
+"tab.search" = "Search";
+"tab.library" = "Library";
+"tab.addons" = "Addons";
+"tab.settings" = "Settings";
+
+"common.cancel" = "Cancel";
+"common.delete" = "Delete";
+"common.watched" = "✓ Watched";
+
+"home.title" = "Home";
+"home.reading_addons" = "Reading addons…";
+"home.no_addons" = "No addons. Go to the Addons tab to add or import some.";
+"home.no_catalogs" = "No addon has usable catalogs.";
+"home.loading" = "Loading…";
+"home.url_invalid" = "Invalid URL";
+"home.network_error" = "Network error (%ld)";
+"home.http_error" = "HTTP %ld";
+"home.no_content" = "No content";
+"home.continue" = "Continue watching";
+"home.movies" = "Movies";
+"home.series" = "Series";
+
+"search.title" = "Search";
+"search.hint" = "Type a title and tap Search.";
+"search.placeholder" = "Movies and series";
+"search.searching" = "Searching…";
+"search.no_addons" = "No addon supports search. Add one with search catalogs (for example Cinemeta).";
+"search.no_results" = "No results for “%@”.";
+"search.progress" = "Searching %ld catalog(s)…";
+
+"history.title" = "History";
+"history.clear_all" = "Clear all";
+"history.clear_title" = "Clear history";
+"history.clear_message" = "Playback progress will also be deleted.";
+"history.empty" = "You haven't watched anything yet.";
+
+"library.title" = "Library";
+"library.segment_history" = "History";
+"library.segment_library" = "Library";
+"library.segment_collections" = "Collections";
+"library.segment_downloads" = "Downloads";
+"library.filter_all" = "All";
+"library.filter_movies" = "Movies";
+"library.filter_series" = "Series";
+"library.empty" = "Your library is empty. Turn on Library in Settings to sync it.";
+"library.no_collections" = "No synced collections yet.";
+"library.collection_empty" = "This collection has no folders.";
+"library.no_name" = "No name";
+"library.folder" = "Folder";
+"library.folders_count" = "%lu folders";
+
+"type.movie" = "Movie";
+"type.series" = "Series";
+
+
+"settings.section_account" = "Account";
+"settings.section_language" = "Language";
+"settings.section_sync" = "Sync";
+"settings.language_system" = "System";
+"settings.language_changed_title" = "Language changed";
+"settings.language_changed_message" = "Close and reopen the app to apply the change.";
+"common.ok" = "OK";

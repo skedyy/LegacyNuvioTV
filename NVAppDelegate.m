@@ -1,3 +1,4 @@
+#import "NVLocalization.h"
 #import "NVAppDelegate.h"
 #import "NVTheme.h"
 #import "NVIcons.h"
@@ -43,11 +44,11 @@
 
     NVTabBarController *tabs = [[NVTabBarController alloc] init];
     tabs.viewControllers = @[
-        [self navWithRoot:home    title:@"Inicio"    icon:[NVIcons home]    tag:0],
-        [self navWithRoot:search  title:@"Buscar"    icon:[NVIcons search]  tag:1],
-        [self navWithRoot:library title:@"Biblioteca" icon:NVLibraryTabIcon() tag:2],
-        [self navWithRoot:addons  title:@"Addons"    icon:[NVIcons addons]  tag:3],
-        [self navWithRoot:settings title:@"Ajustes" icon:NVSettingsTabIcon() tag:4],
+        [self navWithRoot:home    title:NVL(@"tab.home")    icon:[NVIcons home]    tag:0],
+        [self navWithRoot:search  title:NVL(@"tab.search")    icon:[NVIcons search]  tag:1],
+        [self navWithRoot:library title:NVL(@"tab.library") icon:NVLibraryTabIcon() tag:2],
+        [self navWithRoot:addons  title:NVL(@"tab.addons")    icon:[NVIcons addons]  tag:3],
+        [self navWithRoot:settings title:NVL(@"tab.settings") icon:NVSettingsTabIcon() tag:4],
     ];
 
     self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];

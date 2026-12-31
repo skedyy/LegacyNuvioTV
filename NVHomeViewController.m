@@ -1,3 +1,4 @@
+#import "NVLocalization.h"
 #import "NVHomeViewController.h"
 #import "NVAddonStore.h"
 #import "NVHistoryStore.h"
@@ -148,11 +149,11 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"Inicio";
+    self.title = NVL(@"home.title");
     self.catalogs = @[];
     self.continueItems = @[];
     self.data = [NSMutableDictionary dictionary];
-    self.status = @"Leyendo addons…";
+    self.status = NVL(@"home.reading_addons");
 
     [NVTheme styleTableView:self.tableView];
     self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
@@ -197,7 +198,7 @@
     NSInteger gen = ++self.generation;
     self.data = [NSMutableDictionary dictionary];
     self.catalogs = @[];
-    self.status = @"Leyendo addons…";
+    self.status = NVL(@"home.reading_addons");
     [self rebuildContinue];
     [self.tableView reloadData];
 
@@ -207,8 +208,8 @@
         self.catalogs = all.count > 40 ? [all subarrayWithRange:NSMakeRange(0, 40)] : all;
         if (self.catalogs.count == 0) {
             self.status = [NVAddonStore shared].addons.count == 0
-                ? @"Sin addons. Ve a la pestaña Addons para añadir o importar."
-                : @"Ningún addon tiene catálogos utilizables.";
+                ? NVL(@"home.no_addons")
+                : NVL(@"home.no_catalogs");
         }
         [self.refreshControl endRefreshing];
         [self.tableView reloadData];
@@ -218,7 +219,7 @@
 - (void)fetchCatalogAtIndex:(NSInteger)idx {
     if (idx < 0 || idx >= (NSInteger)self.catalogs.count) return;
     if (self.data[@(idx)]) return;
-    self.data[@(idx)] = @"Cargando…";
+    self.data[@(idx)] = NVL(@"home.loading");
 
     NSDictionary *cat = self.catalogs[idx];
     NSInteger gen = self.generation;
@@ -227,7 +228,7 @@
     NSString *cp = [cat[@"id"] stringByAddingPercentEncodingWithAllowedCharacters:allowed];
     NSURL *url = [NSURL URLWithString:
         [NSString stringWithFormat:@"%@/catalog/%@/%@.json", cat[@"base"], tp, cp]];
-    if (!url) { self.data[@(idx)] = @"URL no válida"; return; }
+    if (!url) { self.data[@(idx)] = NVL(@"home.url_invalid"); return; }
 
     NSMutableURLRequest *req = [NSMutableURLRequest requestWithURL:url];
     req.timeoutInterval = 30;
@@ -256,7 +257,7 @@
                     if (list.count >= 40) break;
                 }
             }
-            result = list.count > 0 ? (id)list : (id)@"Sin contenido";
+            result = list.count > 0 ? (id)list : (id)NVL(@"home.no_content");
         }
         dispatch_async(dispatch_get_main_queue(), ^{
             if (gen != self.generation) return;
@@ -295,11 +296,11 @@
     if ([self showsEmpty]) return nil;
     NSString *title, *right = nil;
     if ([self isContinueSection:s]) {
-        title = @"Continuar viendo";
+        title = NVL(@"home.continue");
     } else {
         NSDictionary *cat = self.catalogs[[self catalogIndexForSection:s]];
-        NSString *tl = [cat[@"type"] isEqual:@"movie"] ? @"Películas"
-                     : ([cat[@"type"] isEqual:@"series"] ? @"Series" : cat[@"type"]);
+        NSString *tl = [cat[@"type"] isEqual:@"movie"] ? NVL(@"home.movies")
+                     : ([cat[@"type"] isEqual:@"series"] ? NVL(@"home.series") : cat[@"type"]);
         title = [NSString stringWithFormat:@"%@ · %@", cat[@"name"], tl];
         right = cat[@"addon"];
     }

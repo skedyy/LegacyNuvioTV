@@ -1,3 +1,4 @@
+#import "NVLocalization.h"
 #import "NVSearchViewController.h"
 #import "NVAddonStore.h"
 #import "NVDetailViewController.h"
@@ -18,16 +19,16 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"Buscar";
+    self.title = NVL(@"search.title");
     self.results = @[];
     self.buckets = [NSMutableArray array];
-    self.status = @"Escribe un título y pulsa Buscar.";
+    self.status = NVL(@"search.hint");
 
     self.searchBar.barStyle = UIBarStyleBlack;
     self.searchBar.keyboardAppearance = UIKeyboardAppearanceDark;
     self.searchBar = [[UISearchBar alloc] initWithFrame:CGRectMake(0, 0, self.view.bounds.size.width, 44)];
     self.searchBar.delegate = self;
-    self.searchBar.placeholder = @"Películas y series";
+    self.searchBar.placeholder = NVL(@"search.placeholder");
     self.searchBar.autocapitalizationType = UITextAutocapitalizationTypeNone;
     self.tableView.tableHeaderView = self.searchBar;
 }
@@ -55,7 +56,7 @@
     self.results = @[];
     self.buckets = [NSMutableArray array];
     self.pending = 0;
-    self.status = @"Buscando…";
+    self.status = NVL(@"search.searching");
     [self.tableView reloadData];
 
     NVAddonStore *store = [NVAddonStore shared];
@@ -73,7 +74,7 @@
 
 - (void)runSearch:(NSString *)q catalogs:(NSArray *)all generation:(NSInteger)gen {
     if (all.count == 0) {
-        self.status = @"Ningún addon admite búsqueda. Añade uno con catálogos de búsqueda (por ejemplo Cinemeta).";
+        self.status = NVL(@"search.no_addons");
         [self.tableView reloadData];
         return;
     }

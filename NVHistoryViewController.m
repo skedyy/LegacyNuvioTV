@@ -1,3 +1,4 @@
+#import "NVLocalization.h"
 #import "NVHistoryViewController.h"
 #import "NVHistoryStore.h"
 #import "NVDetailViewController.h"
@@ -14,7 +15,7 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"Historial";
+    self.title = NVL(@"history.title");
     self.entries = @[];
     self.dateFormatter = [[NSDateFormatter alloc] init];
     self.dateFormatter.dateStyle = NSDateFormatterMediumStyle;
@@ -22,7 +23,7 @@
     self.dateFormatter.doesRelativeDateFormatting = YES;
 
     self.navigationItem.rightBarButtonItem =
-        [[UIBarButtonItem alloc] initWithTitle:@"Borrar todo" style:UIBarButtonItemStylePlain
+        [[UIBarButtonItem alloc] initWithTitle:NVL(@"history.clear_all") style:UIBarButtonItemStylePlain
                                         target:self action:@selector(clearTapped)];
 }
 
@@ -34,8 +35,8 @@
 }
 
 - (void)clearTapped {
-    UIAlertController *a = [UIAlertController alertControllerWithTitle:@"Borrar historial"
-                                                               message:@"Se borrará también el progreso de reproducción."
+    UIAlertController *a = [UIAlertController alertControllerWithTitle:NVL(@"history.clear_title")
+                                                               message:NVL(@"history.clear_message")
                                                         preferredStyle:UIAlertControllerStyleAlert];
     [a addAction:[UIAlertAction actionWithTitle:@"Cancelar" style:UIAlertActionStyleCancel handler:nil]];
     [a addAction:[UIAlertAction actionWithTitle:@"Borrar" style:UIAlertActionStyleDestructive
@@ -63,7 +64,7 @@
         static NSString *eid = @"emptyHist";
         UITableViewCell *c = [tv dequeueReusableCellWithIdentifier:eid];
         if (!c) c = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:eid];
-        c.textLabel.text = @"Todavía no has visto nada.";
+        c.textLabel.text = NVL(@"history.empty");
         c.textLabel.textColor = [NVTheme secondaryText];
         c.selectionStyle = UITableViewCellSelectionStyleNone;
         return c;

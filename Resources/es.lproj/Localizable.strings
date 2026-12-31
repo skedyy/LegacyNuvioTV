@@ -1,0 +1,62 @@
+"tab.home" = "Inicio";
+"tab.search" = "Buscar";
+"tab.library" = "Biblioteca";
+"tab.addons" = "Addons";
+"tab.settings" = "Ajustes";
+
+"common.cancel" = "Cancelar";
+"common.delete" = "Borrar";
+"common.watched" = "✓ Visto";
+
+"home.title" = "Inicio";
+"home.reading_addons" = "Leyendo addons…";
+"home.no_addons" = "Sin addons. Ve a la pestaña Addons para añadir o importar.";
+"home.no_catalogs" = "Ningún addon tiene catálogos utilizables.";
+"home.loading" = "Cargando…";
+"home.url_invalid" = "URL no válida";
+"home.network_error" = "Error de red (%ld)";
+"home.http_error" = "HTTP %ld";
+"home.no_content" = "Sin contenido";
+"home.continue" = "Continuar viendo";
+"home.movies" = "Películas";
+"home.series" = "Series";
+
+"search.title" = "Buscar";
+"search.hint" = "Escribe un título y pulsa Buscar.";
+"search.placeholder" = "Películas y series";
+"search.searching" = "Buscando…";
+"search.no_addons" = "Ningún addon admite búsqueda. Añade uno con catálogos de búsqueda (por ejemplo Cinemeta).";
+"search.no_results" = "Sin resultados para “%@”.";
+"search.progress" = "Buscando en %ld catálogo(s)…";
+
+"history.title" = "Historial";
+"history.clear_all" = "Borrar todo";
+"history.clear_title" = "Borrar historial";
+"history.clear_message" = "Se borrará también el progreso de reproducción.";
+"history.empty" = "Todavía no has visto nada.";
+
+"library.title" = "Biblioteca";
+"library.segment_history" = "Historial";
+"library.segment_library" = "Biblioteca";
+"library.segment_collections" = "Colecciones";
+"library.segment_downloads" = "Descargas";
+"library.filter_all" = "Todo";
+"library.filter_movies" = "Películas";
+"library.filter_series" = "Series";
+"library.empty" = "Tu biblioteca está vacía. Activa Biblioteca en Ajustes para sincronizarla.";
+"library.no_collections" = "Aún no hay colecciones sincronizadas.";
+"library.collection_empty" = "Esta colección no tiene carpetas.";
+"library.no_name" = "Sin nombre";
+"library.folder" = "Carpeta";
+"library.folders_count" = "%lu carpetas";
+
+"type.movie" = "Película";
+"type.series" = "Serie";
+
+"settings.section_account" = "Cuenta";
+"settings.section_language" = "Idioma";
+"settings.section_sync" = "Sincronización";
+"settings.language_system" = "Sistema";
+"settings.language_changed_title" = "Idioma cambiado";
+"settings.language_changed_message" = "Cierra y vuelve a abrir la app para aplicar el cambio.";
+"common.ok" = "OK";

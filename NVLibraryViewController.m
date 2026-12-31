@@ -1,3 +1,4 @@
+#import "NVLocalization.h"
 #import "NVLibraryViewController.h"
 #import "NVLibraryStore.h"
 #import "NVMediaRowCell.h"
@@ -39,7 +40,7 @@ static UITableViewCell *NVMessageCell(UITableView *tv, NSString *text) {
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tv cellForRowAtIndexPath:(NSIndexPath *)ip {
-    if (self.folders.count == 0) return NVMessageCell(tv, @"Esta colección no tiene carpetas.");
+    if (self.folders.count == 0) return NVMessageCell(tv, NVL(@"library.collection_empty"));
     static NSString *cid = @"folderRow";
     UITableViewCell *c = [tv dequeueReusableCellWithIdentifier:cid];
     if (!c) c = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cid];
@@ -67,7 +68,7 @@ static UITableViewCell *NVMessageCell(UITableView *tv, NSString *text) {
     self.tableView.backgroundColor = [NVTheme background];
 
     CGFloat w = self.view.bounds.size.width;
-    self.typeControl = [[UISegmentedControl alloc] initWithItems:@[@"Todo", @"Películas", @"Series"]];
+    self.typeControl = [[UISegmentedControl alloc] initWithItems:@[NVL(@"library.filter_all"), @"Películas", @"Series"]];
     self.typeControl.frame = CGRectMake(12, 8, w - 24, 30);
     self.typeControl.autoresizingMask = UIViewAutoresizingFlexibleWidth;
     self.typeControl.selectedSegmentIndex = 0;
@@ -124,7 +125,7 @@ static UITableViewCell *NVMessageCell(UITableView *tv, NSString *text) {
 
 - (UITableViewCell *)tableView:(UITableView *)tv cellForRowAtIndexPath:(NSIndexPath *)ip {
     if (self.items.count == 0) {
-        return NVMessageCell(tv, @"Tu biblioteca está vacía. Activa Biblioteca en Ajustes para sincronizarla.");
+        return NVMessageCell(tv, NVL(@"library.empty"));
     }
 
     static NSString *cid = @"libRow";
@@ -224,14 +225,14 @@ static UITableViewCell *NVMessageCell(UITableView *tv, NSString *text) {
     NSMutableArray *out = [NSMutableArray array];
     for (id c in rows) {
         if (![c isKindOfClass:[NSDictionary class]]) continue;
-        NSString *name = c[@"name"] ?: c[@"title"] ?: @"Sin nombre";
+        NSString *name = c[@"name"] ?: c[@"title"] ?: NVL(@"library.no_name");
 
         NSMutableArray *folderNames = [NSMutableArray array];
         id folders = c[@"folders"];
         if ([folders isKindOfClass:[NSArray class]]) {
             for (id f in folders) {
                 if (![f isKindOfClass:[NSDictionary class]]) continue;
-                [folderNames addObject:f[@"title"] ?: f[@"name"] ?: @"Carpeta"];
+                [folderNames addObject:f[@"title"] ?: f[@"name"] ?: NVL(@"library.folder")];
             }
         }
         [out addObject:@{@"name": name, @"folders": folderNames}];
@@ -247,7 +248,7 @@ static UITableViewCell *NVMessageCell(UITableView *tv, NSString *text) {
 
 - (UITableViewCell *)tableView:(UITableView *)tv cellForRowAtIndexPath:(NSIndexPath *)ip {
     if (self.collections.count == 0) {
-        return NVMessageCell(tv, @"Aún no hay colecciones sincronizadas.");
+        return NVMessageCell(tv, NVL(@"library.no_collections"));
     }
 
     static NSString *cid = @"collRow";
@@ -300,12 +301,12 @@ static UITableViewCell *NVMessageCell(UITableView *tv, NSString *text) {
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"Biblioteca";
+    self.title = NVL(@"library.title");
     self.view.backgroundColor = [NVTheme background];
     // Las vistas hijas empiezan debajo de la barra de navegación
     self.edgesForExtendedLayout = UIRectEdgeNone;
 
-    self.segmented = [[UISegmentedControl alloc] initWithItems:@[@"Historial", @"Biblioteca", @"Colecciones", @"Descargas"]];
+    self.segmented = [[UISegmentedControl alloc] initWithItems:@[@"Historial", NVL(@"library.segment_library"), NVL(@"library.segment_collections"), NVL(@"library.segment_downloads")]];
     self.segmented.frame = CGRectMake(0, 0, 340, 30);
     self.segmented.selectedSegmentIndex = 0;
     [self.segmented addTarget:self action:@selector(segmentChanged)
