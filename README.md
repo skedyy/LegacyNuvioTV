@@ -18,11 +18,11 @@ Unicamente probado en: (son los unicos dispositivos que tengo)
 ## Funciones planeadas para la build stable
 [x] Multiples Idiomas
 
-[x] Mejor implementacion VLC
+[ ] Mejor implementacion VLC
 
-[x] Plugins Javascript de Nuvio
+[ ] Plugins Javascript de Nuvio
 
-[x] Mas streams HTTP funcionales
+[ ] Mas streams HTTP funcionales
 
 [x] Descargas 
 
@@ -45,6 +45,10 @@ Unicamente probado en: (son los unicos dispositivos que tengo)
 Este proyecto esta pensado y fue hecho con las herramientas de theos, necesitaras instalarlas para los siguientes comandos: 
 
 [Descarga Theos](https://theos.dev/docs/installation)
+
+SDK iPhoneOS9.3 para armv7 (ios 8)
+
+SDK iPhoneOS12.4 para arm64 (ios 12)
 
 ```sh
 # iPhone (arm64, iOS 12)
