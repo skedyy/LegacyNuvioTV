@@ -57,6 +57,10 @@ static const NSTimeInterval kStartTimeout = 40.0;
 
     [self buildSubtitleLabel];
     [self buildTrackButtons];
+    if (self.localSubtitles.count) {
+        self.extSubs = self.localSubtitles;
+        [self updateExtButton];
+    }
     [self performSelector:@selector(startTimedOut) withObject:nil afterDelay:kStartTimeout];
 
     if (self.subtitleType.length && self.subtitleItemID.length) {
@@ -400,28 +404,39 @@ static const NSTimeInterval kStartTimeout = 40.0;
             [fmt uppercaseString]]];
         return;
     }
+
+    // Subtítulo descargado con el vídeo: se lee del disco, sin red
+    if (sub[@"path"]) {
+        NSData *data = [NSData dataWithContentsOfFile:sub[@"path"]];
+        [self applySubtitleData:data error:nil];
+        return;
+    }
+
     [self.extButton setTitle:@"Descargando…" forState:UIControlStateNormal];
     self.extButton.enabled = NO;
-
     [NVSubtitles downloadURL:sub[@"url"] completion:^(NSData *data, NSString *path, NSError *err) {
-        NSArray *cues = data ? [NVSubtitles parseCuesFromData:data] : nil;
-        if (cues.count == 0) {
-            [self updateExtButton];
-            [self showMessage:err ? err.localizedDescription
-                                  : @"No se pudieron leer los subtítulos (formato no soportado)."];
-            return;
-        }
-        // Desactiva los subtítulos internos para no superponerlos
-        AVPlayerItem *item = self.player.currentItem;
-        if (item && self.subGroup && self.subGroup.allowsEmptySelection) {
-            [item selectMediaOption:nil inMediaSelectionGroup:self.subGroup];
-        }
-        self.cues = cues;
-        self.currentSubText = nil;
-        [self installTimeObserver];   // respaldo mientras se activa el burn-in
-        [self updateExtButton];
-        [self enableBurnedSubtitlesForCues:cues];
+        [self applySubtitleData:data error:err];
     }];
+}
+
+- (void)applySubtitleData:(NSData *)data error:(NSError *)err {
+    NSArray *cues = data ? [NVSubtitles parseCuesFromData:data] : nil;
+    if (cues.count == 0) {
+        [self updateExtButton];
+        [self showMessage:err ? err.localizedDescription
+                              : @"No se pudieron leer los subtítulos (formato no soportado)."];
+        return;
+    }
+    // Desactiva los subtítulos internos para no superponerlos
+    AVPlayerItem *item = self.player.currentItem;
+    if (item && self.subGroup && self.subGroup.allowsEmptySelection) {
+        [item selectMediaOption:nil inMediaSelectionGroup:self.subGroup];
+    }
+    self.cues = cues;
+    self.currentSubText = nil;
+    [self installTimeObserver];   // respaldo mientras se activa el burn-in
+    [self updateExtButton];
+    [self enableBurnedSubtitlesForCues:cues];
 }
 
 #pragma mark - Subtítulos dentro del video (iOS 9+)

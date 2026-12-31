@@ -6,6 +6,8 @@
 #import "NVHistoryViewController.h"
 #import "NVTheme.h"
 #import "NVThemedTableViewController.h"
+#import "NVDownloadsViewController.h"
+#import "NVKodiLauncher.h"
 
 static UITableViewCell *NVMessageCell(UITableView *tv, NSString *text) {
     static NSString *mid = @"msgRow";
@@ -291,6 +293,7 @@ static UITableViewCell *NVMessageCell(UITableView *tv, NSString *text) {
 @property (nonatomic, strong) UIViewController *historyVC;
 @property (nonatomic, strong) UIViewController *itemsVC;
 @property (nonatomic, strong) UIViewController *collectionsVC;
+@property (nonatomic, strong) UIViewController *downloadsVC;
 @end
 
 @implementation NVLibraryViewController
@@ -302,8 +305,8 @@ static UITableViewCell *NVMessageCell(UITableView *tv, NSString *text) {
     // Las vistas hijas empiezan debajo de la barra de navegación
     self.edgesForExtendedLayout = UIRectEdgeNone;
 
-    self.segmented = [[UISegmentedControl alloc] initWithItems:@[@"Historial", @"Biblioteca", @"Colecciones"]];
-    self.segmented.frame = CGRectMake(0, 0, 290, 30);
+    self.segmented = [[UISegmentedControl alloc] initWithItems:@[@"Historial", @"Biblioteca", @"Colecciones", @"Descargas"]];
+    self.segmented.frame = CGRectMake(0, 0, 340, 30);
     self.segmented.selectedSegmentIndex = 0;
     [self.segmented addTarget:self action:@selector(segmentChanged)
              forControlEvents:UIControlEventValueChanged];
@@ -312,15 +315,33 @@ static UITableViewCell *NVMessageCell(UITableView *tv, NSString *text) {
     self.historyVC = [[NVHistoryViewController alloc] initWithStyle:UITableViewStylePlain];
     self.itemsVC = [[NVLibraryItemsViewController alloc] initWithStyle:UITableViewStylePlain];
     self.collectionsVC = [[NVCollectionsViewController alloc] initWithStyle:UITableViewStylePlain];
+    self.downloadsVC = [[NVDownloadsViewController alloc] initWithStyle:UITableViewStylePlain];
+
+    self.navigationItem.rightBarButtonItem =
+        [[UIBarButtonItem alloc] initWithTitle:@"Kodi" style:UIBarButtonItemStylePlain
+                                        target:self action:@selector(testKodiTapped)];
 
     [self showChild:self.historyVC];
+}
+
+- (void)testKodiTapped {
+    NSString *path = @"/var/mobile/Library/Application Support/NVDownloads/tt15975122_2_1.ts";
+    [NVKodiLauncher playLocalFile:path completion:^(NSError *err) {
+        if (!err) return;
+        UIAlertController *a = [UIAlertController alertControllerWithTitle:@"Kodi"
+                                                                   message:err.localizedDescription
+                                                            preferredStyle:UIAlertControllerStyleAlert];
+        [a addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
+        [self presentViewController:a animated:YES completion:nil];
+    }];
 }
 
 - (void)segmentChanged {
     switch (self.segmented.selectedSegmentIndex) {
         case 0:  [self showChild:self.historyVC]; break;
         case 1:  [self showChild:self.itemsVC]; break;
-        default: [self showChild:self.collectionsVC]; break;
+        case 2:  [self showChild:self.collectionsVC]; break;
+        default: [self showChild:self.downloadsVC]; break;
     }
 }
 

@@ -11,4 +11,6 @@
 @property (nonatomic, assign) double startPosition;   // segundos; 0 = desde el principio
 @property (nonatomic, copy) void (^onProgress)(double position, double duration);
 
+@property (nonatomic, copy) NSArray *localSubtitles;   // @{ @"path", @"langName", @"addon", @"fmt" }
+
 @end

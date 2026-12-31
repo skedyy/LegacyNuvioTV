@@ -9,6 +9,7 @@
 #import "NVAuth.h"
 #import "NVSyncEngine.h"
 #import "NVLibraryViewController.h"
+#import "NVDownloadManager.h"
 
 @interface NVTabBarController : UITabBarController
 @end
@@ -30,6 +31,7 @@
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     [NVTheme applyAppearance];
     [[NVAuthManager shared] restore];
+    [NVDownloadManager shared];
     [[NVSyncEngine shared] start];
 
     NVHomeViewController *home = [[NVHomeViewController alloc] initWithStyle:UITableViewStylePlain];
@@ -53,6 +55,12 @@
     self.window.rootViewController = tabs;
     [self.window makeKeyAndVisible];
     return YES;
+}
+
+- (void)application:(UIApplication *)application
+handleEventsForBackgroundURLSession:(NSString *)identifier
+  completionHandler:(void (^)())completionHandler {
+    [[NVDownloadManager shared] handleEventsForBackgroundSession:completionHandler];
 }
 
 @end
