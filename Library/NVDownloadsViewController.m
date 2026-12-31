@@ -15,15 +15,6 @@
 
 @implementation NVDownloadsViewController
 
-- (void)testKodiTapped {
-    NSString *path = @"/var/mobile/Library/Application Support/NVDownloads/tt15975122_2_1.ts";
-    NSString *encoded = [path stringByAddingPercentEncodingWithAllowedCharacters:
-                         [NSCharacterSet URLQueryAllowedCharacterSet]];
-    NSURL *kodiURL = [NSURL URLWithString:
-                      [NSString stringWithFormat:@"kodi://play/?file=%@", encoded]];
-    BOOL ok = [[UIApplication sharedApplication] openURL:kodiURL];
-    NSLog(@"[NVKodi] openURL=%d url=%@", ok, kodiURL.absoluteString);
-}
 
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -32,9 +23,7 @@
                                              selector:@selector(reload)
                                                  name:NVDownloadsChangedNotification
                                                object:nil];
-    self.navigationItem.rightBarButtonItem =
-        [[UIBarButtonItem alloc] initWithTitle:@"Kodi" style:UIBarButtonItemStylePlain
-                                        target:self action:@selector(testKodiTapped)];
+                                               
     [self reload];
 }
 

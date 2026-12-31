@@ -58,10 +58,18 @@
     return YES;
 }
 
+#if __IPHONE_OS_VERSION_MAX_ALLOWED >= 120000
+- (void)application:(UIApplication *)application
+handleEventsForBackgroundURLSession:(NSString *)identifier
+  completionHandler:(void (^)(void))completionHandler {
+    [[NVDownloadManager shared] handleEventsForBackgroundSession:completionHandler];
+}
+#else
 - (void)application:(UIApplication *)application
 handleEventsForBackgroundURLSession:(NSString *)identifier
   completionHandler:(void (^)())completionHandler {
     [[NVDownloadManager shared] handleEventsForBackgroundSession:completionHandler];
 }
+#endif
 
 @end

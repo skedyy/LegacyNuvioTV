@@ -17,12 +17,16 @@ include $(THEOS)/makefiles/common.mk
 APPLICATION_NAME = LegacyNuvioTV
 STASH_APP = /var/stash/Applications/$(APPLICATION_NAME).app
 
-LegacyNuvioTV_FILES = $(wildcard *.m)
+# Fuentes recursivas, excluyendo los frameworks y la salida de Theos
+SRC_DIRS = App Core Auth Sync Stores Addons Catalog Library Settings Player Downloads
+LegacyNuvioTV_FILES = $(foreach d,$(SRC_DIRS),$(wildcard $(d)/*.m))
+LegacyNuvioTV_INCLUDE_DIRS = $(addprefix -I,$(SRC_DIRS))
+
 LegacyNuvioTV_FRAMEWORKS = UIKit AVFoundation AVKit Foundation QuartzCore CoreText Security CFNetwork AudioToolbox OpenGLES CoreGraphics VideoToolbox CoreMedia CoreVideo MediaAccessibility CoreImage
 LegacyNuvioTV_LIBRARIES = $(CXXLIB) xml2 z bz2 iconv
-LegacyNuvioTV_CFLAGS = -fobjc-arc -F$(LIBDIR) -Wno-error=undef-prefix -Wno-deprecated-declarations
+LegacyNuvioTV_CFLAGS = -fobjc-arc -F$(LIBDIR) $(LegacyNuvioTV_INCLUDE_DIRS) -Wno-error=undef-prefix -Wno-deprecated-declarations
 LegacyNuvioTV_LDFLAGS = -F$(LIBDIR) -ObjC -framework MobileVLCKit -rpath @executable_path/Frameworks
-LegacyNuvioTV_CODESIGN_FLAGS = -SLegacyNuvioTV.entitlements
+LegacyNuvioTV_CODESIGN_FLAGS = -SSupport/LegacyNuvioTV.entitlements
 
 include $(THEOS_MAKE_PATH)/application.mk
 
@@ -34,7 +38,7 @@ before-all::
 internal-application-stage::
 	$(ECHO_NOTHING)mkdir -p $(THEOS_STAGING_DIR)/Applications/$(APPLICATION_NAME).app/Frameworks$(ECHO_END)
 	$(ECHO_NOTHING)cp -R $(LIBDIR)/MobileVLCKit.framework $(THEOS_STAGING_DIR)/Applications/$(APPLICATION_NAME).app/Frameworks/$(ECHO_END)
-	$(ECHO_NOTHING)$(THEOS)/bin/ldid/ldid -SLegacyNuvioTV.entitlements $(THEOS_STAGING_DIR)/Applications/$(APPLICATION_NAME).app/Frameworks/MobileVLCKit.framework/MobileVLCKit$(ECHO_END)
+	$(ECHO_NOTHING)$(THEOS)/bin/ldid/ldid -SSupport/LegacyNuvioTV.entitlements $(THEOS_STAGING_DIR)/Applications/$(APPLICATION_NAME).app/Frameworks/MobileVLCKit.framework/MobileVLCKit$(ECHO_END)
 
 ifeq ($(TARGET_DEVICE),ipad)
 after-stage::
